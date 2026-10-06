@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spirit Grove
 
-## Getting Started
+A cozy browser game where you discover lost spirits, learn their melodies, uncover story fragments, and build a peaceful sanctuary.
 
-First, run the development server:
+**Live demo:** [https://spirit-grove.vercel.app](https://spirit-grove.vercel.app)
+
+![Grove](public/screenshots/grove.png)
+
+## How to play
+
+1. Enter the **Grove** and click glowing orbs to reveal spirits.
+2. Match each spirit’s preferred **time of day** and **weather** using the World controls.
+3. Play their **melody memory game** to help them find peace.
+4. Replay melodies to deepen your bond and unlock all 4 story fragments.
+5. When a spirit’s memory is restored, watch their **memory scene** — the grove changes.
+6. Visit the **Sanctuary** — helped spirits appear as visitors. Place decorations and upgrade.
+
+Progress auto-saves in your browser (`localStorage`). Use **Continue** / **New Game** on the home page.
+
+## Screenshots
+
+| Grove | Melody challenge | Sanctuary |
+| --- | --- | --- |
+| ![Grove](public/screenshots/grove.png) | ![Melody](public/screenshots/melody.png) | ![Sanctuary](public/screenshots/sanctuary.png) |
+
+## Tech stack
+
+- **Next.js 14** (App Router) + **TypeScript**
+- **Tailwind CSS** + **Framer Motion**
+- **Web Audio API** synth for melodies and ambience
+- Client-only save system (no backend / no env vars)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to Vercel (live demo for LinkedIn)
 
-## Learn More
+1. Push this repo to GitHub
+2. Go to [vercel.com/new](https://vercel.com/new) and import the repo
+3. Deploy — leave settings default (Next.js is auto-detected)
+4. Copy the live URL into this README and your LinkedIn post
 
-To learn more about Next.js, take a look at the following resources:
+Or from the project folder (requires [Vercel CLI](https://vercel.com/cli) login):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx vercel
+npx vercel --prod
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/
+  app/                 # Routes: landing, grove, sanctuary
+  components/
+    grove/             # Grove canvas, spirits, weather, day/night
+    music/             # Piano, melody memory, melody learner
+    sanctuary/         # Garden grid, shop, visitors
+    spirit/            # Story, relationship, memory scenes
+    game/              # Shared game state + tutorial
+  constants/           # Spirit & melody content
+  hooks/               # Game, music, sanctuary hooks
+  lib/audio/           # Synth engine & note utilities
+  types/               # Shared TypeScript types
+public/screenshots/    # README preview images
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 3 spirits with unique melodies, stories, and memory scenes
+- Melody memory challenge + free-play piano + practice learner
+- Controllable day/night and weather
+- Full bond → story fragments → memory scene arc
+- Sanctuary builder with charm economy, upgrades, and spirit visitors
+- Persistent local saves, continue / new game
+- First-run tutorial overlay
+- Responsive grove positions and sanctuary grid scaling
+
+## License
+
+Personal portfolio project — feel free to fork for learning.
