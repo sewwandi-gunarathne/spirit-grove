@@ -165,7 +165,11 @@ export default function GrovePage() {
         )}
       </AnimatePresence>
 
-      <GroveCanvas timeOfDay={gameState.world.timeOfDay}>
+      <GroveCanvas
+        timeOfDay={gameState.world.timeOfDay}
+        weather={gameState.world.weather}
+        spirits={gameState.spirits}
+      >
         {SPIRITS.map((spirit) => {
           const gs = gameState.spirits.find((s) => s.id === spirit.id)!;
           const pos = POSITIONS[spirit.id];

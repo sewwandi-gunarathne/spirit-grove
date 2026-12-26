@@ -174,9 +174,9 @@ export default function SpiritSpot({
           transition={{ type: "spring", damping: 16, stiffness: 200 }}
           className="absolute z-20"
           style={{
-            left: `${position.x}%`,
+            left: "50%",
             top: `${position.y}%`,
-            transform: "translate(-50%, -55%)",
+            translate: "-50% -55%",
             width: "min(18rem, calc(100vw - 2rem))",
           }}
         >
